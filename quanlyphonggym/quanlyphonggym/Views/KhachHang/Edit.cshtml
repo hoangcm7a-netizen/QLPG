@@ -1,0 +1,126 @@
+﻿@model quanlyphonggym.Models.Khachhang
+
+@{
+    ViewBag.Title = "Chỉnh sửa khách hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary">@ViewBag.Title</h2>
+    <hr />
+
+    @using (Html.BeginForm("Edit", "KhachHang", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <!-- QUAN TRỌNG: Giữ ID để biết đang sửa ai -->
+        @Html.HiddenFor(model => model.Id)
+
+        <!-- Biến ẩn để lưu ảnh nếu có code chụp ảnh (giữ nguyên logic controller của bạn) -->
+        <input type="hidden" name="CapturedImages" id="CapturedImages" />
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group mb-3">
+                    @Html.LabelFor(m => m.Ten, new { @class = "fw-bold" })
+                    @Html.TextBoxFor(m => m.Ten, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Ten, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="form-group mb-3">
+                    @Html.LabelFor(m => m.DienThoai, new { @class = "fw-bold" })
+                    @Html.TextBoxFor(m => m.DienThoai, new { @class = "form-control" })
+                </div>
+
+                <div class="form-group mb-3">
+                    @Html.LabelFor(m => m.DichVu, new { @class = "fw-bold" })
+                    @Html.DropDownListFor(m => m.DichVu,
+                        new SelectList(new[] {
+                            "1 tháng HSSV", "1 tháng", "3 tháng", "6 tháng", "12 tháng"
+                        }),
+                        "Chọn dịch vụ",
+                        new { @class = "form-control", @id = "DichVu" })
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group mb-3">
+                    @Html.LabelFor(m => m.NgayBatDau, new { @class = "fw-bold" })
+                    <!-- Format ngày để hiện đúng trên input type=date -->
+                    @Html.TextBoxFor(m => m.NgayBatDau, "{0:yyyy-MM-dd}", new { @type = "date", @class = "form-control", @id = "NgayBatDau" })
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="fw-bold">Ngày hết hạn</label>
+                    <!-- 🔴 ĐÃ SỬA: Dùng TextBoxFor để gửi dữ liệu về Server -->
+                    @Html.TextBoxFor(m => m.NgayHetHan, "{0:yyyy-MM-dd}", new { @class = "form-control", @readonly = "readonly", @id = "NgayHetHan" })
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="fw-bold">Trạng thái</label>
+                    <!-- 🔴 ĐÃ SỬA: Dùng TextBoxFor để gửi dữ liệu về Server -->
+                    @Html.TextBoxFor(m => m.TrangThai, new { @class = "form-control", @readonly = "readonly", @id = "TrangThai" })
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <button type="submit" class="btn btn-primary px-4">💾 Lưu thay đổi</button>
+            <a href="@Url.Action("Index", "KhachHang")" class="btn btn-secondary px-4">Hủy</a>
+        </div>
+    }
+</div>
+
+<script>
+    function tinhNgayHetHan() {
+        const batDauVal = document.getElementById("NgayBatDau").value;
+        const dichVu = document.getElementById("DichVu").value;
+
+        if (!batDauVal) return; // Nếu chưa chọn ngày thì thôi
+
+        const batDau = new Date(batDauVal);
+        let ngayThem = 0;
+
+        switch (dichVu) {
+            case "1 tháng HSSV":
+            case "1 tháng":
+                ngayThem = 30; break;
+            case "3 tháng":
+                ngayThem = 90; break;
+            case "6 tháng":
+                ngayThem = 180; break;
+            case "12 tháng":
+                ngayThem = 365; break;
+            default:
+                return; // Không làm gì nếu không chọn gói đúng
+        }
+
+        if (!isNaN(batDau)) {
+            const hetHan = new Date(batDau);
+            hetHan.setDate(batDau.getDate() + ngayThem);
+
+            // Gán giá trị vào ô input (lúc này đã có name nhờ TextBoxFor)
+            document.getElementById("NgayHetHan").value = hetHan.toISOString().split('T')[0];
+
+            // Tính trạng thái
+            const today = new Date();
+            // Reset giờ phút giây để so sánh ngày chính xác
+            today.setHours(0, 0, 0, 0);
+            hetHan.setHours(0, 0, 0, 0);
+
+            document.getElementById("TrangThai").value =
+                hetHan >= today ? "Đang hoạt động" : "Không hoạt động";
+        }
+    }
+
+    document.getElementById("NgayBatDau").addEventListener("change", tinhNgayHetHan);
+    document.getElementById("DichVu").addEventListener("change", tinhNgayHetHan);
+
+    // Tính toán ngay khi load trang để đảm bảo dữ liệu đúng hiển thị
+    window.addEventListener('load', function () {
+        // Chỉ tính lại nếu ngày hết hạn đang trống (để tránh ghi đè dữ liệu cũ nếu logic gói tập thay đổi)
+        if (!document.getElementById("NgayHetHan").value) {
+            tinhNgayHetHan();
+        }
+    });
+</script>

@@ -1,0 +1,39 @@
+﻿@model quanlyphonggym.Models.Khachhang
+
+@{
+    ViewBag.Title = "Xóa khách hàng";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<h4>Bạn có chắc muốn xóa khách hàng này?</h4>
+<div>
+    <dl class="row">
+        <dt class="col-sm-3">Tên khách hàng</dt>
+        <dd class="col-sm-9">@Model.Ten</dd>
+
+        <dt class="col-sm-3">Điện thoại</dt>
+        <dd class="col-sm-9">@Model.DienThoai</dd>
+
+        <dt class="col-sm-3">Dịch vụ</dt>
+        <dd class="col-sm-9">@Model.DichVu</dd>
+
+        <dt class="col-sm-3">Ngày bắt đầu</dt>
+        <dd class="col-sm-9">@(Model.NgayBatDau?.ToString("dd/MM/yyyy"))</dd>
+
+        <dt class="col-sm-3">Ngày hết hạn</dt>
+        <dd class="col-sm-9">@(Model.NgayHetHan?.ToString("dd/MM/yyyy"))</dd>
+
+        <dt class="col-sm-3">Trạng thái</dt>
+        <dd class="col-sm-9">@Model.TrangThai</dd>
+    </dl>
+</div>
+
+@using (Html.BeginForm("Delete", "KhachHang", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.Id)
+
+    <button type="submit" class="btn btn-danger">Xóa</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Hủy</a>
+}

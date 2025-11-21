@@ -1,0 +1,532 @@
+﻿@model List<quanlyphonggym.Models.Khachhang>
+@{
+    ViewBag.Title = "Quản lý phòng gym";
+    var username = Session["User"] as string;
+}
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show position-fixed top-0 end-0 m-4" role="alert" style="z-index:9999;">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+<style type="text/css">
+    #modalContainer {
+        position: relative;
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+        #modalContainer img {
+            max-width: 100%;
+            max-height: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        #modalContainer canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+    #faceModal {
+        display: none; /* Ẩn mặc định */
+        position: fixed;
+        z-index: 9999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.6);
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Hộp popup */
+    #faceModalContent {
+        background: white;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        width: 90vw; /* rộng 90% màn hình */
+        height: 90vh; /* cao 90% màn hình */
+        text-align: center;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden; /* bỏ scroll */
+    }
+
+    /* Nút đóng */
+    #closeModal {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 30px;
+        font-weight: bold;
+        color: #333;
+        cursor: pointer;
+        z-index: 10000;
+    }
+
+    #faceModal img, #faceModal canvas {
+        max-width: 100%;
+        height: 90vh;
+        border-radius: 8px;
+    }
+    /* Ảnh khách hàng trong modal */
+    .customer-photo {
+        width: 100%; /* ảnh full theo khung */
+        height: 450px; /* cố định chiều cao */
+        object-fit: contain; /* giữ nguyên tỉ lệ, không crop */
+        background: #f5f5f5; /* nền trống nếu ảnh nhỏ hơn */
+        border-radius: 10px;
+    }
+    #videoCanvas {
+        display: none !important;
+    }
+</style>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
+    <a class="navbar-brand" href="#">🏋️ Quản lý phòng gym</a>
+    <div class="collapse navbar-collapse justify-content-end">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+            <li class="nav-item">
+                <a class="nav-link text-white" href="/Account/Profile">
+                    <i class="bi bi-person-circle"></i> @username
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link text-danger" href="/Account/Login">
+                    <i class="bi bi-box-arrow-right"></i> Đăng xuất
+                </a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <!-- Sidebar Filter -->
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <strong>Bộ lọc tìm kiếm</strong>
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="mb-2">
+                            <label class="form-label">Trạng thái khách hàng</label>
+                            <select class="form-select">
+                                <option>Tất cả</option>
+                                <option>Đang hoạt động</option>
+                                <option>Ngừng hoạt động</option>
+                            </select>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Trạng thái dịch vụ</label>
+                            <select class="form-select">
+                                <option>Tất cả</option>
+                                <option>Còn hạn</option>
+                                <option>Hết hạn</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-sm btn-primary w-100 mt-2">Lọc</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Table -->
+        <div class="col-md-9">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4>Danh sách khách hàng</h4>
+                <a href="@Url.Action("Create", "KhachHang")" class="btn btn-success btn-sm">
+                    <i class="bi bi-plus-circle"></i> Tạo mới
+                </a>
+
+            </div>
+
+            <table class="table table-bordered table-striped">
+                <thead class="table-light">
+                    <tr>
+                        <th>Hành động</th>
+                        <th>Tên khách hàng</th>
+                        <th>Điện thoại</th>
+                        <th>Dịch vụ</th>
+                        <th>Ngày bắt đầu</th>
+                        <th>Hết hạn</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var kh in Model)
+                    {
+                        <tr>
+                            <td>
+                                <a href="@Url.Action("Edit", "KhachHang", new { id = kh.Id })" title="Sửa" class="btn btn-sm btn-warning">
+                                    <i class="bi bi-pencil-square">Sửa</i>
+                                </a>
+                                <a href="@Url.Action("Delete", new { id = kh.Id })" title="Xóa" class="btn btn-sm btn-danger">
+                                    <i class="bi bi-trash">Xóa</i>
+                                </a>
+                            </td>
+
+                            <td>@kh.Ten</td>
+                            <td>@kh.DienThoai</td>
+                            <td>@kh.DichVu</td>
+                            <td class="text-nowrap text-center">@(kh.NgayBatDau?.ToString("dd/MM/yyyy"))</td>
+                            <td class="text-nowrap text-center">@(kh.NgayHetHan?.ToString("dd/MM/yyyy"))</td>
+                            <td>
+                                @if (kh.TrangThaiThucTe == "Đang hoạt động")
+                                {
+                                    <span class="badge bg-success">Đang hoạt động</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">@kh.TrangThaiThucTe</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<input type="file" id="file-input" accept="image/*" style="display:none;">
+<div id="faceModal">
+    <div id="faceModalContent">
+        <span id="closeModal">&times;</span>
+        <div class="row w-100">
+            <!-- Ảnh nhận diện -->
+            <div class="col-md-4 text-center" id="modalContainer">
+                <!-- ảnh và canvas sẽ append vào đây -->
+            </div>
+
+            <!-- Thông tin khách hàng -->
+            <div class="col-md-8 text-start">
+                <h5>Thông tin khách hàng</h5>
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>Họ tên:</strong> <span id="khachHangTen">---</span></li>
+                    <li class="list-group-item"><strong>Thời hạn:</strong> <span id="khachHangNgayTap">---</span></li>
+                    <li class="list-group-item"><strong>Số điện thoại:</strong> <span id="khachHangSDT">---</span></li>
+                    <li class="list-group-item"><strong>Gói tập:</strong> <span id="khachHangGoiTap">---</span></li>
+                    <li class="list-group-item"><strong>Còn lại:</strong> <span id="khachHangConLai">---</span> ngày</li>
+                    <li class="list-group-item"><strong>Ghi chú:</strong> <span id="khachHangNote">---</span></li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</div>
+<button id="scanBtn" class="btn btn-primary mt-2">Quét khuôn mặt</button>
+<button id="cameraBtn" class="btn btn-primary mt-2">📸 Mở camera điểm danh</button>
+<video id="videoStream" autoplay muted playsinline style="display:none; width:400px; border:1px solid #ccc; border-radius:8px;"></video>
+<canvas id="videoCanvas" style="display:none;"></canvas>
+<!-- face-api.js -->
+<script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+<!-- Toastify -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+<script src="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.js"></script>
+<script>
+    const video = document.getElementById("videoStream");
+    const videoCanvas = document.getElementById("videoCanvas");
+    const videoCtx = videoCanvas.getContext("2d"); // ✅ thêm context vẽ
+    const modal = document.getElementById("faceModal");
+    const modalContainer = document.getElementById("modalContainer");
+    const closeModal = document.getElementById('closeModal');
+    const fileInput = document.querySelector('#file-input');
+    const scanBtn = document.getElementById('scanBtn');
+    let faceMatcher;
+    let cameraInterval = null;
+    const cameraBtn = document.getElementById("cameraBtn");
+    // 📸 Nút mở camera
+    // 📌 Event nút bấm
+    scanBtn.addEventListener("click", () => {
+        if (!faceMatcher) {
+            alert("⚠️ Model chưa sẵn sàng!");
+            return;
+        }
+        fileInput.click();
+    });
+
+    cameraBtn.addEventListener("click", () => {
+        if (!faceMatcher) {
+            alert("⚠️ Model chưa sẵn sàng!");
+            return;
+        }
+        openCamera();
+    });
+
+    // Hàm reset modal
+    function resetModalData() {
+        document.getElementById("khachHangTen").textContent = "";
+        document.getElementById("khachHangSDT").textContent = "";
+        document.getElementById("khachHangGoiTap").textContent = "";
+        document.getElementById("khachHangNgayTap").textContent = "";
+        document.getElementById("khachHangConLai").textContent = "";
+        document.getElementById("khachHangNote").textContent = "";
+    }
+    // Đóng modal
+    closeModal.addEventListener("click", () => {
+        modal.style.display = "none";
+        if (video.srcObject) {
+            video.srcObject.getTracks().forEach(track => track.stop());
+            video.srcObject = null;
+        }
+        clearInterval(cameraInterval);
+        video.style.display = "none";
+        resetModalData();
+    });
+
+    // 📌 Chọn ảnh từ máy tính
+    fileInput.addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const image = await faceapi.bufferToImage(file);
+        const canvas = faceapi.createCanvasFromMedia(image);
+
+        modalContainer.innerHTML = "";
+        modalContainer.append(image);
+        modalContainer.append(canvas);
+        modal.style.display = "flex";
+
+        const detections = await faceapi.detectAllFaces(image).withFaceLandmarks().withFaceDescriptors();
+        const resized = faceapi.resizeResults(detections, {
+            width: image.naturalWidth || image.width,
+            height: image.naturalHeight || image.height
+        });
+
+
+        if (detections.length === 0) {
+            alert("⚠️ Không nhận diện được khuôn mặt trong ảnh!");
+            return;
+        }
+
+        for (const detection of resized) {
+            const bestMatch = faceMatcher.findBestMatch(detection.descriptor);
+
+            // Gọi API lấy thông tin
+            const res = await fetch("/KhachHang/TimTheoTen", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ ten: bestMatch.label })
+            });
+            const result = await res.json();
+
+            if (result.success) {
+                // Cập nhật modal thay
+                document.getElementById("khachHangTen").textContent = result.ten;
+                document.getElementById("khachHangSDT").textContent = result.sdt;
+                document.getElementById("khachHangGoiTap").textContent = result.goiTap;
+                document.getElementById("khachHangNgayTap").textContent = result.thoiHan;
+                document.getElementById("khachHangConLai").textContent = result.conLai;
+                document.getElementById("khachHangNote").textContent = result.ghiChu;
+                Toastify({
+                    text: '✅ Mở cửa',
+                    style: { background: "green" }
+                }).showToast();
+            } else {
+                resetModalData();
+                document.getElementById("khachHangTen").textContent = "❌ Người lạ";
+                document.getElementById("khachHangNote").textContent = "Không tìm thấy trong hệ thống";
+            }
+        }
+
+    });
+
+    // Load dữ liệu khuôn mặt khách hàng từ server
+    async function loadTrainingData() {
+        const customers = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.Select(x => new { x.Id, x.Ten })));
+        console.log("📌 Danh sách khách hàng từ server:", customers);
+
+        const faceDescriptors = [];
+
+        for (const c of customers) {
+            const descriptors = [];
+            const res = await fetch(`/KhachHang/GetCustomerImages?id=${c.Id}`);
+            const imageUrls = await res.json();
+
+            if (!imageUrls || imageUrls.length === 0) continue;
+
+            for (const url of imageUrls) {
+                try {
+                    const image = await faceapi.fetchImage(url);
+                    const detection = await faceapi
+                        .detectSingleFace(image)
+                        .withFaceLandmarks()
+                        .withFaceDescriptor();
+
+                    if (detection) {
+                        descriptors.push(detection.descriptor);
+                    }
+                } catch (err) {
+                    console.error("❌ Lỗi khi load ảnh:", url, err);
+                }
+            }
+
+            if (descriptors.length > 0) {
+                faceDescriptors.push(new faceapi.LabeledFaceDescriptors(c.Ten, descriptors));
+                Toastify({
+                    text: `✅ Training xong dữ liệu của ${c.Ten}`,
+                    style: { background: "green" }
+                }).showToast();
+            }
+        }
+
+        return faceDescriptors;
+    }
+    let trained = false;
+    // Khởi tạo model
+    async function init() {
+        if (trained) return; // tránh training lại
+        trained = true;
+
+        console.log("🚀 Đang load model face-api.js...");
+        await Promise.all([
+            faceapi.nets.ssdMobilenetv1.loadFromUri('@Url.Content("~/Content/Scripts/models")'),
+            faceapi.nets.faceLandmark68Net.loadFromUri('@Url.Content("~/Content/Scripts/models")'),
+            faceapi.nets.faceRecognitionNet.loadFromUri('@Url.Content("~/Content/Scripts/models")')
+        ]);
+        console.log("✅ Model đã load xong, bắt đầu training...");
+
+        const trainingData = await loadTrainingData();
+
+        if (!trainingData || trainingData.length === 0) {
+            Toastify({
+                text: "⚠️ Không có dữ liệu khuôn mặt nào (cần chụp/đăng ảnh khách hàng)",
+                style: { background: "orange" }
+            }).showToast();
+            return;
+        }
+
+        faceMatcher = new faceapi.FaceMatcher(trainingData, 0.5);
+
+        Toastify({
+            text: '✅ Model sẵn sàng để nhận diện',
+            style: { background: "green" }
+        }).showToast();
+    }
+
+    init();
+
+    // 📌 Mở camera
+    async function openCamera() {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            video.srcObject = stream;
+
+            modal.style.display = "flex";
+            modalContainer.innerHTML = "";
+            modalContainer.append(video);
+
+            startFaceRecognitionFromCamera();
+        } catch (err) {
+            alert("❌ Không thể mở camera: " + err.message);
+        }
+    }
+
+    // 📌 Mở camera
+    async function openCamera() {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            video.srcObject = stream;
+
+            modal.style.display = "flex";
+            modalContainer.innerHTML = "";
+            modalContainer.append(video);
+            modalContainer.append(videoCanvas);
+
+            startFaceRecognitionFromCamera();
+        } catch (err) {
+            alert("❌ Không thể mở camera: " + err.message);
+        }
+    }
+
+    document.getElementById("file-input").addEventListener("change", async (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        const img = await faceapi.bufferToImage(file);
+        const detection = await faceapi.detectSingleFace(img).withFaceLandmarks().withFaceDescriptor();
+    });
+    let lastTime = 0;
+    async function startFaceRecognitionFromCamera() {
+        if (!faceMatcher) {
+            alert("⚠️ Model chưa sẵn sàng!");
+            return;
+        }
+
+        video.style.display = "block";
+        // Vẽ canvas theo video
+        videoCanvas.width = video.videoWidth || 640;
+        videoCanvas.height = video.videoHeight || 480;
+
+        // Clear interval cũ nếu có
+        if (cameraInterval) clearInterval(cameraInterval);
+
+        // Nhận diện liên tục
+        cameraInterval = setInterval(async () => {
+            const detections = await faceapi.detectAllFaces(video)
+                .withFaceLandmarks()
+                .withFaceDescriptors();
+
+            videoCtx.clearRect(0, 0, videoCanvas.width, videoCanvas.height);
+            videoCtx.drawImage(video, 0, 0, videoCanvas.width, videoCanvas.height);
+
+            if (detections.length > 0) {
+                const resized = faceapi.resizeResults(detections, {
+                    width: videoCanvas.width,
+                    height: videoCanvas.height
+                });
+
+                resized.forEach(async (detection) => {
+                    const bestMatch = faceMatcher.findBestMatch(detection.descriptor);
+
+                    // Vẽ khung quanh mặt
+                    const box = detection.detection.box;
+                    videoCtx.strokeStyle = "lime";
+                    videoCtx.lineWidth = 2;
+                    videoCtx.strokeRect(box.x, box.y, box.width, box.height);
+                    videoCtx.fillStyle = "lime";
+                    videoCtx.fillText(bestMatch.toString(), box.x, box.y - 5);
+
+                    // Gọi API lấy thông tin khách hàng
+                    const res = await fetch("/KhachHang/TimTheoTen", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ ten: bestMatch.label })
+                    });
+                    const result = await res.json();
+
+                    if (result.success) {
+                        document.getElementById("khachHangTen").textContent = result.ten;
+                        document.getElementById("khachHangSDT").textContent = result.sdt;
+                        document.getElementById("khachHangGoiTap").textContent = result.goiTap;
+                        document.getElementById("khachHangNgayTap").textContent = result.thoiHan;
+                        document.getElementById("khachHangConLai").textContent = result.conLai;
+                        document.getElementById("khachHangNote").textContent = result.ghiChu;
+
+                        // 🚪 Hiển thị thông báo mở cửa
+                        Toastify({
+                            text: '✅ Mở cửa',
+                            style: { background: "green" }
+                        }).showToast();
+                    } else {
+                        resetModalData();
+                        document.getElementById("khachHangTen").textContent = "❌ Người lạ";
+                        document.getElementById("khachHangNote").textContent = "Không tìm thấy trong hệ thống";
+                    }
+
+                });
+            }
+        }, 1500); // nhận diện mỗi 1,5 giây
+    }
+
+</script>
+

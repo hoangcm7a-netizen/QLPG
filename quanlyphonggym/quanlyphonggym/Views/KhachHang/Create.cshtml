@@ -1,0 +1,140 @@
+﻿@model quanlyphonggym.Models.Khachhang
+@{
+    ViewBag.Title = "Thêm mới khách hàng";
+    var trangThaiOptions = new[] { "Đang hoạt động", "Ngừng hoạt động" };
+    var selectedTrangThai = Model?.TrangThai ?? "";
+}
+
+<h2>@ViewBag.Title</h2>
+
+@using (Html.BeginForm("Create", "KhachHang", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        @Html.LabelFor(model => model.Ten, new { @class = "form-label" })
+        @Html.TextBoxFor(model => model.Ten, new { @class = "form-control", required = "required", id = "Ten" })
+        @Html.ValidationMessageFor(model => model.Ten, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(model => model.DienThoai, new { @class = "form-label" })
+        @Html.TextBoxFor(model => model.DienThoai, new { @class = "form-control", required = "required" })
+        @Html.ValidationMessageFor(model => model.DienThoai, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(model => model.DichVu, new { @class = "form-label" })
+        @Html.DropDownListFor(model => model.DichVu,
+            new SelectList(new[]
+            {
+                "1 Tháng HSSV",
+                "1 Tháng",
+                "3 Tháng",
+                "9 Tháng",
+                "1 Năm"
+            }),
+            "-- Chọn dịch vụ --",
+            new { @class = "form-select", required = "required" })
+        @Html.ValidationMessageFor(model => model.DichVu, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(model => model.NgayBatDau, new { @class = "form-label" })
+        @Html.TextBoxFor(model => model.NgayBatDau, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date", required = "required" })
+        @Html.ValidationMessageFor(model => model.NgayBatDau, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Ngày hết hạn</label>
+        <input type="text" id="NgayHetHan" name="NgayHetHan" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Trạng thái</label>
+        <input type="text" id="TrangThai" name="TrangThai" class="form-control" readonly />
+    </div>
+
+    <!-- Camera -->
+    <div class="mb-3">
+        <label class="form-label">Ảnh khuôn mặt</label>
+        <video id="video" width="320" height="240" autoplay></video>
+        <canvas id="canvas" width="320" height="240" style="display:none;"></canvas>
+        <input type="hidden" id="CapturedImages" name="CapturedImages" />
+        <button type="button" id="captureBtn" class="btn btn-info mt-2">Chụp ảnh</button>
+        <div id="preview" class="mt-2"></div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Lưu</button>
+    <a href="@Url.Action("Index", "KhachHang")" class="btn btn-secondary">Hủy</a>
+}
+
+@section Scripts {
+    <script>
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const captureBtn = document.getElementById('captureBtn');
+        const hiddenInput = document.getElementById('CapturedImages');
+        const preview = document.getElementById('preview');
+        let captured = [];
+
+        // Mở camera
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => { video.srcObject = stream; })
+            .catch(err => console.error("Lỗi camera: ", err));
+
+        captureBtn.addEventListener('click', () => {
+            if (captured.length >= 4) {
+                alert("Bạn chỉ có thể chụp tối đa 4 ảnh!");
+                return;
+            }
+            const context = canvas.getContext('2d');
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL("image/jpeg");
+            captured.push(dataUrl);
+
+            // preview
+            let img = document.createElement("img");
+            img.src = dataUrl;
+            img.width = 80;
+            img.className = "me-2 mb-2 border";
+            preview.appendChild(img);
+
+            hiddenInput.value = JSON.stringify(captured);
+        });
+        function tinhNgayHetHan() {
+            const batDau = new Date(document.getElementById("NgayBatDau").value);
+            const dichVu = document.getElementById("DichVu").value;
+            let ngayThem = 0;
+
+            switch (dichVu) {
+                case "1 Tháng HSSV":
+                case "1 Tháng":
+                    ngayThem = 30; break;
+                case "3 Tháng":
+                    ngayThem = 90; break;
+                case "9 Tháng":
+                    ngayThem = 270; break;
+                case "1 Năm":
+                    ngayThem = 365; break;
+            }
+
+            if (!isNaN(batDau)) {
+                const hetHan = new Date(batDau);
+                hetHan.setDate(batDau.getDate() + ngayThem);
+
+                document.getElementById("NgayHetHan").value =
+                    hetHan.toISOString().split('T')[0];
+
+                // trạng thái
+                const today = new Date();
+                document.getElementById("TrangThai").value =
+                    hetHan >= today ? "Đang hoạt động" : "Ngừng hoạt động";
+            }
+        }
+
+        document.getElementById("NgayBatDau").addEventListener("change", tinhNgayHetHan);
+        document.getElementById("DichVu").addEventListener("change", tinhNgayHetHan);
+        window.onload = tinhNgayHetHan;
+    </script>
+}

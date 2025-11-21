@@ -1,0 +1,264 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|c:\\users\\dell\\desktop\\demoqlpg\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\views\\khachhang\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|solutionrelative:quanlyphonggym\\views\\khachhang\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\controllers\\khachhangcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|solutionrelative:quanlyphonggym\\controllers\\khachhangcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\models\\gymdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|solutionrelative:quanlyphonggym\\models\\gymdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\views\\khachhang\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|solutionrelative:quanlyphonggym\\views\\khachhang\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\models\\khachhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|solutionrelative:quanlyphonggym\\models\\khachhang.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\views\\khachhang\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|solutionrelative:quanlyphonggym\\views\\khachhang\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|solutionrelative:quanlyphonggym\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|solutionrelative:quanlyphonggym\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|solutionrelative:quanlyphonggym\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\views\\account\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|solutionrelative:quanlyphonggym\\views\\account\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|solutionrelative:quanlyphonggym\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|solutionrelative:quanlyphonggym\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\app_start\\routeconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|solutionrelative:quanlyphonggym\\app_start\\routeconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\views\\home\\about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|solutionrelative:quanlyphonggym\\views\\home\\about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\views\\home\\contact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{256B5D3C-12B2-4F7B-8DE2-DF30591FADA7}|quanlyphonggym\\quanlyphonggym.csproj|solutionrelative:quanlyphonggym\\views\\home\\contact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Views\\KhachHang\\Edit.cshtml",
+              "RelativeDocumentMoniker": "quanlyphonggym\\Views\\KhachHang\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Views\\KhachHang\\Edit.cshtml",
+              "RelativeToolTip": "quanlyphonggym\\Views\\KhachHang\\Edit.cshtml",
+              "ViewState": "AgIAAHAAAAAAAAAAAAAswH0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-11-21T09:21:49.566Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "GymDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Models\\GymDbContext.cs",
+              "RelativeDocumentMoniker": "quanlyphonggym\\Models\\GymDbContext.cs",
+              "ToolTip": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Models\\GymDbContext.cs",
+              "RelativeToolTip": "quanlyphonggym\\Models\\GymDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAswBUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-10T04:43:23.462Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Web.config",
+              "DocumentMoniker": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Web.config",
+              "RelativeDocumentMoniker": "quanlyphonggym\\Web.config",
+              "ToolTip": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Web.config",
+              "RelativeToolTip": "quanlyphonggym\\Web.config",
+              "ViewState": "AgIAADMAAAAAAAAAAAAAAD8AAABcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2025-10-10T01:39:21.694Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Khachhang.cs",
+              "DocumentMoniker": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Models\\Khachhang.cs",
+              "RelativeDocumentMoniker": "quanlyphonggym\\Models\\Khachhang.cs",
+              "ToolTip": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Models\\Khachhang.cs",
+              "RelativeToolTip": "quanlyphonggym\\Models\\Khachhang.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAowB8AAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-10T01:39:11.375Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "quanlyphonggym\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "quanlyphonggym\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABgAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-24T04:20:18.404Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Views\\KhachHang\\Index.cshtml",
+              "RelativeDocumentMoniker": "quanlyphonggym\\Views\\KhachHang\\Index.cshtml",
+              "ToolTip": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Views\\KhachHang\\Index.cshtml",
+              "RelativeToolTip": "quanlyphonggym\\Views\\KhachHang\\Index.cshtml",
+              "ViewState": "AgIAAHwBAAAAAAAAAAAAAIgBAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002242|",
+              "WhenOpened": "2025-08-28T08:58:55.369Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "KhachHangController.cs",
+              "DocumentMoniker": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Controllers\\KhachHangController.cs",
+              "RelativeDocumentMoniker": "quanlyphonggym\\Controllers\\KhachHangController.cs",
+              "ToolTip": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Controllers\\KhachHangController.cs",
+              "RelativeToolTip": "quanlyphonggym\\Controllers\\KhachHangController.cs",
+              "ViewState": "AgIAACcBAAAAAAAAAADwvzMBAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-28T09:09:44.839Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Views\\KhachHang\\Create.cshtml",
+              "RelativeDocumentMoniker": "quanlyphonggym\\Views\\KhachHang\\Create.cshtml",
+              "ToolTip": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Views\\KhachHang\\Create.cshtml",
+              "RelativeToolTip": "quanlyphonggym\\Views\\KhachHang\\Create.cshtml",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-10T02:14:07.033Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Profile.cshtml",
+              "DocumentMoniker": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Views\\Account\\Profile.cshtml",
+              "RelativeDocumentMoniker": "quanlyphonggym\\Views\\Account\\Profile.cshtml",
+              "ToolTip": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Views\\Account\\Profile.cshtml",
+              "RelativeToolTip": "quanlyphonggym\\Views\\Account\\Profile.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-28T09:40:47.265Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Error.cshtml",
+              "DocumentMoniker": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Views\\Shared\\Error.cshtml",
+              "RelativeDocumentMoniker": "quanlyphonggym\\Views\\Shared\\Error.cshtml",
+              "ToolTip": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Views\\Shared\\Error.cshtml",
+              "RelativeToolTip": "quanlyphonggym\\Views\\Shared\\Error.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-12T09:17:10.979Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "quanlyphonggym\\Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "quanlyphonggym\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAAABoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-28T09:30:50.325Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "quanlyphonggym\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "quanlyphonggym\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAowBUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-28T09:16:41.986Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "RouteConfig.cs",
+              "DocumentMoniker": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\App_Start\\RouteConfig.cs",
+              "RelativeDocumentMoniker": "quanlyphonggym\\App_Start\\RouteConfig.cs",
+              "ToolTip": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\App_Start\\RouteConfig.cs",
+              "RelativeToolTip": "quanlyphonggym\\App_Start\\RouteConfig.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAgwBgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-28T09:15:07.159Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "About.cshtml",
+              "DocumentMoniker": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Views\\Home\\About.cshtml",
+              "RelativeDocumentMoniker": "quanlyphonggym\\Views\\Home\\About.cshtml",
+              "ToolTip": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Views\\Home\\About.cshtml",
+              "RelativeToolTip": "quanlyphonggym\\Views\\Home\\About.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-28T09:17:31.163Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Contact.cshtml",
+              "DocumentMoniker": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Views\\Home\\Contact.cshtml",
+              "RelativeDocumentMoniker": "quanlyphonggym\\Views\\Home\\Contact.cshtml",
+              "ToolTip": "C:\\Users\\DELL\\Desktop\\DEMOQLPG\\quanlyphonggym\\quanlyphonggym\\quanlyphonggym\\Views\\Home\\Contact.cshtml",
+              "RelativeToolTip": "quanlyphonggym\\Views\\Home\\Contact.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-08-28T09:17:36.424Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
